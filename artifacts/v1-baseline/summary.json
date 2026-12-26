@@ -1,0 +1,63 @@
+{
+  "label": "v1-baseline",
+  "registry_version": "1",
+  "run_id": "48f285b4d51a4e3192e7aabe642c0716",
+  "metrics": {
+    "cv_f1_macro_mean": 0.8980816947701357,
+    "cv_f1_macro_std": 0.004544616409795797,
+    "cv_roc_auc_mean": 0.9772509724537588,
+    "cv_roc_auc_std": 0.0018626221207007647,
+    "test_raw_f1_macro": 0.8991028876225102,
+    "test_raw_accuracy": 0.9333259251027892,
+    "test_raw_roc_auc": 0.9774008429775681,
+    "test_f1_macro": 0.8975167246537992,
+    "test_accuracy": 0.9327703078119791,
+    "test_roc_auc": 0.9774008429775681,
+    "raw_demographic_parity_diff": 0.004314250530747188,
+    "raw_equalized_odds_diff": 0.0008613807128650813,
+    "raw_selection_rate_min": 0.19292440824637314,
+    "raw_selection_rate_max": 0.19723865877712032,
+    "mitigated_demographic_parity_diff": 0.01418316137074091,
+    "mitigated_equalized_odds_diff": 0.02685592259715408,
+    "mitigated_selection_rate_min": 0.18325273606515652,
+    "mitigated_selection_rate_max": 0.19743589743589743,
+    "age_audit_demographic_parity_diff": 0.058798022232984554,
+    "age_audit_equalized_odds_diff": 0.09046126287505596,
+    "age_audit_selection_rate_min": 0.17804408303017333,
+    "age_audit_selection_rate_max": 0.23684210526315788
+  },
+  "promotion_gate": {
+    "passed": true,
+    "reasons": [
+      "all fairness checks passed"
+    ]
+  },
+  "shap": {
+    "global_importance_share": {
+      "previous_loan_defaults_on_file": 0.5736,
+      "loan_percent_income": 0.0848,
+      "loan_int_rate": 0.0716,
+      "person_home_ownership": 0.0687,
+      "person_income": 0.0642,
+      "loan_intent": 0.0628,
+      "credit_score": 0.0268,
+      "loan_amnt": 0.0149,
+      "person_emp_exp": 0.008,
+      "person_age": 0.0077,
+      "person_education": 0.007,
+      "cb_person_cred_hist_length": 0.0069,
+      "person_gender": 0.003
+    },
+    "top_k_features": [
+      "previous_loan_defaults_on_file",
+      "loan_percent_income",
+      "loan_int_rate"
+    ],
+    "sensitive_in_top_k": [],
+    "sensitive_importance_share": {
+      "person_gender": 0.003,
+      "person_age": 0.0077
+    },
+    "n_explained": 1000
+  }
+}

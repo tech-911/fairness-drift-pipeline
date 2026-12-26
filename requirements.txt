@@ -1,0 +1,11 @@
+pandas>=2.2,<3        # evidently 0.7 is not yet compatible with pandas 3
+numpy>=2.0
+scikit-learn>=1.6
+lightgbm>=4.5
+mlflow>=3.0
+fairlearn>=0.12
+shap>=0.46
+evidently>=0.7,<0.8
+matplotlib>=3.8
+kaggle>=1.6
+pytest>=8.0

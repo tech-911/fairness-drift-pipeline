@@ -1,0 +1,66 @@
+{
+  "label": "v2-retrained",
+  "registry_version": "2",
+  "run_id": "96516e09a96f4b7c99059de6a764f78d",
+  "metrics": {
+    "cv_f1_macro_mean": 0.878386905666092,
+    "cv_f1_macro_std": 0.004617569815941677,
+    "cv_roc_auc_mean": 0.9673204705282702,
+    "cv_roc_auc_std": 0.001608912955098674,
+    "test_raw_f1_macro": 0.728610773157998,
+    "test_raw_accuracy": 0.8343984440122256,
+    "test_raw_roc_auc": 0.8995883692415485,
+    "test_f1_macro": 0.7428181943131824,
+    "test_accuracy": 0.8694081689358155,
+    "test_roc_auc": 0.8995883692415485,
+    "raw_demographic_parity_diff": 0.00018896376525945335,
+    "raw_equalized_odds_diff": 0.009695165945165951,
+    "raw_selection_rate_min": 0.23134796238244515,
+    "raw_selection_rate_max": 0.2315369261477046,
+    "mitigated_demographic_parity_diff": 0.03381919546486964,
+    "mitigated_equalized_odds_diff": 0.0669642857142857,
+    "mitigated_selection_rate_min": 0.13922155688622753,
+    "mitigated_selection_rate_max": 0.17304075235109717,
+    "age_audit_demographic_parity_diff": 0.17313089487002534,
+    "age_audit_equalized_odds_diff": 0.18363678987262633,
+    "age_audit_selection_rate_min": 0.1312169312169312,
+    "age_audit_selection_rate_max": 0.30434782608695654,
+    "orig_test_f1_macro": 0.8428900758365956,
+    "orig_test_accuracy": 0.907211912434715,
+    "orig_test_roc_auc": 0.9757612516073726
+  },
+  "promotion_gate": {
+    "passed": true,
+    "reasons": [
+      "all fairness checks passed"
+    ]
+  },
+  "shap": {
+    "global_importance_share": {
+      "previous_loan_defaults_on_file": 0.6248,
+      "loan_int_rate": 0.0628,
+      "loan_percent_income": 0.0574,
+      "loan_intent": 0.0549,
+      "person_home_ownership": 0.0522,
+      "person_income": 0.0417,
+      "credit_score": 0.0284,
+      "loan_amnt": 0.0212,
+      "cb_person_cred_hist_length": 0.0174,
+      "person_emp_exp": 0.0168,
+      "person_age": 0.0119,
+      "person_education": 0.0078,
+      "person_gender": 0.0027
+    },
+    "top_k_features": [
+      "previous_loan_defaults_on_file",
+      "loan_int_rate",
+      "loan_percent_income"
+    ],
+    "sensitive_in_top_k": [],
+    "sensitive_importance_share": {
+      "person_gender": 0.0027,
+      "person_age": 0.0119
+    },
+    "n_explained": 1000
+  }
+}

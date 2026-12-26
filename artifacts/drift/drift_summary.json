@@ -1,0 +1,113 @@
+{
+  "n_features": 13,
+  "n_drifted": 7,
+  "drift_share": 0.5384615384615384,
+  "drift_share_threshold": 0.3,
+  "alpha": 0.05,
+  "dataset_drift": true,
+  "drifted_features": [
+    "loan_int_rate",
+    "loan_percent_income",
+    "credit_score",
+    "person_income",
+    "loan_amnt",
+    "cb_person_cred_hist_length",
+    "person_gender"
+  ],
+  "per_feature": {
+    "person_age": {
+      "test": "ks",
+      "p_value": 0.5003100343547223,
+      "drift_detected": false,
+      "type": "numerical",
+      "reference_mean": 27.791,
+      "current_mean": 27.702
+    },
+    "person_income": {
+      "test": "ks",
+      "p_value": 3.2441348786848515e-200,
+      "drift_detected": true,
+      "type": "numerical",
+      "reference_mean": 79617.871,
+      "current_mean": 60759.533
+    },
+    "person_emp_exp": {
+      "test": "ks",
+      "p_value": 0.35042979478840625,
+      "drift_detected": false,
+      "type": "numerical",
+      "reference_mean": 5.425,
+      "current_mean": 5.342
+    },
+    "loan_amnt": {
+      "test": "ks",
+      "p_value": 1.7025070558392344e-113,
+      "drift_detected": true,
+      "type": "numerical",
+      "reference_mean": 9682.642,
+      "current_mean": 12270.932
+    },
+    "loan_int_rate": {
+      "test": "ks",
+      "p_value": 1e-323,
+      "drift_detected": true,
+      "type": "numerical",
+      "reference_mean": 10.988,
+      "current_mean": 13.443
+    },
+    "loan_percent_income": {
+      "test": "ks",
+      "p_value": 1e-323,
+      "drift_detected": true,
+      "type": "numerical",
+      "reference_mean": 0.141,
+      "current_mean": 0.239
+    },
+    "cb_person_cred_hist_length": {
+      "test": "ks",
+      "p_value": 7.714772620004735e-89,
+      "drift_detected": true,
+      "type": "numerical",
+      "reference_mean": 5.851,
+      "current_mean": 4.705
+    },
+    "credit_score": {
+      "test": "ks",
+      "p_value": 8.906469066e-315,
+      "drift_detected": true,
+      "type": "numerical",
+      "reference_mean": 632.338,
+      "current_mean": 596.707
+    },
+    "person_gender": {
+      "test": "chisquare",
+      "p_value": 0.009512716983969311,
+      "drift_detected": true,
+      "type": "categorical"
+    },
+    "person_education": {
+      "test": "chisquare",
+      "p_value": 0.06812036846500055,
+      "drift_detected": false,
+      "type": "categorical"
+    },
+    "person_home_ownership": {
+      "test": "chisquare",
+      "p_value": 0.125400996983689,
+      "drift_detected": false,
+      "type": "categorical"
+    },
+    "loan_intent": {
+      "test": "chisquare",
+      "p_value": 0.42427180988314517,
+      "drift_detected": false,
+      "type": "categorical"
+    },
+    "previous_loan_defaults_on_file": {
+      "test": "chisquare",
+      "p_value": 0.19112514396914687,
+      "drift_detected": false,
+      "type": "categorical"
+    }
+  }
+}

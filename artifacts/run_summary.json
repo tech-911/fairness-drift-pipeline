@@ -1,0 +1,275 @@
+{
+  "v1": {
+    "label": "v1-baseline",
+    "registry_version": "1",
+    "run_id": "48f285b4d51a4e3192e7aabe642c0716",
+    "metrics": {
+      "cv_f1_macro_mean": 0.8980816947701357,
+      "cv_f1_macro_std": 0.004544616409795797,
+      "cv_roc_auc_mean": 0.9772509724537588,
+      "cv_roc_auc_std": 0.0018626221207007647,
+      "test_raw_f1_macro": 0.8991028876225102,
+      "test_raw_accuracy": 0.9333259251027892,
+      "test_raw_roc_auc": 0.9774008429775681,
+      "test_f1_macro": 0.8975167246537992,
+      "test_accuracy": 0.9327703078119791,
+      "test_roc_auc": 0.9774008429775681,
+      "raw_demographic_parity_diff": 0.004314250530747188,
+      "raw_equalized_odds_diff": 0.0008613807128650813,
+      "raw_selection_rate_min": 0.19292440824637314,
+      "raw_selection_rate_max": 0.19723865877712032,
+      "mitigated_demographic_parity_diff": 0.01418316137074091,
+      "mitigated_equalized_odds_diff": 0.02685592259715408,
+      "mitigated_selection_rate_min": 0.18325273606515652,
+      "mitigated_selection_rate_max": 0.19743589743589743,
+      "age_audit_demographic_parity_diff": 0.058798022232984554,
+      "age_audit_equalized_odds_diff": 0.09046126287505596,
+      "age_audit_selection_rate_min": 0.17804408303017333,
+      "age_audit_selection_rate_max": 0.23684210526315788
+    },
+    "promotion_gate": {
+      "passed": true,
+      "reasons": [
+        "all fairness checks passed"
+      ]
+    },
+    "shap": {
+      "global_importance_share": {
+        "previous_loan_defaults_on_file": 0.5736,
+        "loan_percent_income": 0.0848,
+        "loan_int_rate": 0.0716,
+        "person_home_ownership": 0.0687,
+        "person_income": 0.0642,
+        "loan_intent": 0.0628,
+        "credit_score": 0.0268,
+        "loan_amnt": 0.0149,
+        "person_emp_exp": 0.008,
+        "person_age": 0.0077,
+        "person_education": 0.007,
+        "cb_person_cred_hist_length": 0.0069,
+        "person_gender": 0.003
+      },
+      "top_k_features": [
+        "previous_loan_defaults_on_file",
+        "loan_percent_income",
+        "loan_int_rate"
+      ],
+      "sensitive_in_top_k": [],
+      "sensitive_importance_share": {
+        "person_gender": 0.003,
+        "person_age": 0.0077
+      },
+      "n_explained": 1000
+    }
+  },
+  "drift": {
+    "n_features": 13,
+    "n_drifted": 7,
+    "drift_share": 0.5384615384615384,
+    "drift_share_threshold": 0.3,
+    "alpha": 0.05,
+    "dataset_drift": true,
+    "drifted_features": [
+      "loan_int_rate",
+      "loan_percent_income",
+      "credit_score",
+      "person_income",
+      "loan_amnt",
+      "cb_person_cred_hist_length",
+      "person_gender"
+    ],
+    "per_feature": {
+      "person_age": {
+        "test": "ks",
+        "p_value": 0.5003100343547223,
+        "drift_detected": false,
+        "type": "numerical",
+        "reference_mean": 27.791,
+        "current_mean": 27.702
+      },
+      "person_income": {
+        "test": "ks",
+        "p_value": 3.2441348786848515e-200,
+        "drift_detected": true,
+        "type": "numerical",
+        "reference_mean": 79617.871,
+        "current_mean": 60759.533
+      },
+      "person_emp_exp": {
+        "test": "ks",
+        "p_value": 0.35042979478840625,
+        "drift_detected": false,
+        "type": "numerical",
+        "reference_mean": 5.425,
+        "current_mean": 5.342
+      },
+      "loan_amnt": {
+        "test": "ks",
+        "p_value": 1.7025070558392344e-113,
+        "drift_detected": true,
+        "type": "numerical",
+        "reference_mean": 9682.642,
+        "current_mean": 12270.932
+      },
+      "loan_int_rate": {
+        "test": "ks",
+        "p_value": 1e-323,
+        "drift_detected": true,
+        "type": "numerical",
+        "reference_mean": 10.988,
+        "current_mean": 13.443
+      },
+      "loan_percent_income": {
+        "test": "ks",
+        "p_value": 1e-323,
+        "drift_detected": true,
+        "type": "numerical",
+        "reference_mean": 0.141,
+        "current_mean": 0.239
+      },
+      "cb_person_cred_hist_length": {
+        "test": "ks",
+        "p_value": 7.714772620004735e-89,
+        "drift_detected": true,
+        "type": "numerical",
+        "reference_mean": 5.851,
+        "current_mean": 4.705
+      },
+      "credit_score": {
+        "test": "ks",
+        "p_value": 8.906469066e-315,
+        "drift_detected": true,
+        "type": "numerical",
+        "reference_mean": 632.338,
+        "current_mean": 596.707
+      },
+      "person_gender": {
+        "test": "chisquare",
+        "p_value": 0.009512716983969311,
+        "drift_detected": true,
+        "type": "categorical"
+      },
+      "person_education": {
+        "test": "chisquare",
+        "p_value": 0.06812036846500055,
+        "drift_detected": false,
+        "type": "categorical"
+      },
+      "person_home_ownership": {
+        "test": "chisquare",
+        "p_value": 0.125400996983689,
+        "drift_detected": false,
+        "type": "categorical"
+      },
+      "loan_intent": {
+        "test": "chisquare",
+        "p_value": 0.42427180988314517,
+        "drift_detected": false,
+        "type": "categorical"
+      },
+      "previous_loan_defaults_on_file": {
+        "test": "chisquare",
+        "p_value": 0.19112514396914687,
+        "drift_detected": false,
+        "type": "categorical"
+      }
+    }
+  },
+  "rolling_f1": {
+    "window_f1": [
+      0.847353570085602,
+      0.7583618170365245,
+      0.6842780748663102,
+      0.6510542233892421,
+      0.6674109870041347
+    ],
+    "rolling_f1": [
+      0.847353570085602,
+      0.8028576935610632,
+      0.7213199459514174,
+      0.6676661491277762,
+      0.6592326051966884
+    ],
+    "rolling_k": 2,
+    "rolling_f1_latest": 0.6592326051966884,
+    "f1_sla": 0.85
+  },
+  "retrain_trigger": {
+    "passed": true,
+    "reasons": [
+      "54% of features drifted (> 30%)",
+      "rolling macro-F1 0.6592 below SLA 0.85"
+    ]
+  },
+  "v2": {
+    "label": "v2-retrained",
+    "registry_version": "2",
+    "run_id": "96516e09a96f4b7c99059de6a764f78d",
+    "metrics": {
+      "cv_f1_macro_mean": 0.878386905666092,
+      "cv_f1_macro_std": 0.004617569815941677,
+      "cv_roc_auc_mean": 0.9673204705282702,
+      "cv_roc_auc_std": 0.001608912955098674,
+      "test_raw_f1_macro": 0.728610773157998,
+      "test_raw_accuracy": 0.8343984440122256,
+      "test_raw_roc_auc": 0.8995883692415485,
+      "test_f1_macro": 0.7428181943131824,
+      "test_accuracy": 0.8694081689358155,
+      "test_roc_auc": 0.8995883692415485,
+      "raw_demographic_parity_diff": 0.00018896376525945335,
+      "raw_equalized_odds_diff": 0.009695165945165951,
+      "raw_selection_rate_min": 0.23134796238244515,
+      "raw_selection_rate_max": 0.2315369261477046,
+      "mitigated_demographic_parity_diff": 0.03381919546486964,
+      "mitigated_equalized_odds_diff": 0.0669642857142857,
+      "mitigated_selection_rate_min": 0.13922155688622753,
+      "mitigated_selection_rate_max": 0.17304075235109717,
+      "age_audit_demographic_parity_diff": 0.17313089487002534,
+      "age_audit_equalized_odds_diff": 0.18363678987262633,
+      "age_audit_selection_rate_min": 0.1312169312169312,
+      "age_audit_selection_rate_max": 0.30434782608695654,
+      "orig_test_f1_macro": 0.8428900758365956,
+      "orig_test_accuracy": 0.907211912434715,
+      "orig_test_roc_auc": 0.9757612516073726
+    },
+    "promotion_gate": {
+      "passed": true,
+      "reasons": [
+        "all fairness checks passed"
+      ]
+    },
+    "shap": {
+      "global_importance_share": {
+        "previous_loan_defaults_on_file": 0.6248,
+        "loan_int_rate": 0.0628,
+        "loan_percent_income": 0.0574,
+        "loan_intent": 0.0549,
+        "person_home_ownership": 0.0522,
+        "person_income": 0.0417,
+        "credit_score": 0.0284,
+        "loan_amnt": 0.0212,
+        "cb_person_cred_hist_length": 0.0174,
+        "person_emp_exp": 0.0168,
+        "person_age": 0.0119,
+        "person_education": 0.0078,
+        "person_gender": 0.0027
+      },
+      "top_k_features": [
+        "previous_loan_defaults_on_file",
+        "loan_int_rate",
+        "loan_percent_income"
+      ],
+      "sensitive_in_top_k": [],
+      "sensitive_importance_share": {
+        "person_gender": 0.0027,
+        "person_age": 0.0119
+      },
+      "n_explained": 1000
+    }
+  },
+  "champion_challenger": {
+    "v1_holdout_f1": 0.6597503255483927,
+    "v2_holdout_f1": 0.7428181943131824
+  },
+  "production_version": 2
+}
